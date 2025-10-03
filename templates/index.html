@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Product Review Sentiment — Project 9</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; max-width:820px; margin:40px auto; padding:0 16px;}
+    textarea{width:100%; min-height:140px; padding:12px; font-size:16px;}
+    .btn{padding:10px 16px; font-size:16px; cursor:pointer; border-radius:8px; border:none; background:#0066CC; color:#fff;}
+    .result{margin-top:18px; padding:16px; border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,0.08);}
+    .positive{border-left:6px solid #2ECC71;}
+    .negative{border-left:6px solid #E74C3C;}
+    .neutral{border-left:6px solid #F39C12;}
+    .meta{font-size:13px; color:#555;}
+    .error{color:#A94442; background:#F2DEDE; padding:10px; border-radius:8px;}
+  </style>
+</head>
+<body>
+  <h1>Sentiment Analysis — Product Reviews</h1>
+  <p>Paste a product review below and click <strong>Analyze</strong>.</p>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post">
+    <textarea name="review" placeholder="e.g. This phone is amazing — battery lasts two days...">{{ request.form.review or "" }}</textarea>
+    <div style="margin-top:10px;">
+      <button class="btn" type="submit">Analyze</button>
+    </div>
+  </form>
+
+  {% if sentiment %}
+    <div class="result {% if sentiment.label == 'POSITIVE' %}positive{% elif sentiment.label == 'NEGATIVE' %}negative{% else %}neutral{% endif %}">
+      <h3>Prediction: {{ sentiment.label }}</h3>
+      <div class="meta">Confidence: {{ ('%.2f'|format(sentiment.score * 100)) }}%</div>
+      <p style="margin-top:8px; font-size:14px; color:#333;">
+        Tip: try longer reviews and watch how confidence changes.
+      </p>
+    </div>
+  {% endif %}
+</body>
+</html>
